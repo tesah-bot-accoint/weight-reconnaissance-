@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inside the Weights</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js", "three/addons/": "./vendor/addons/"}}</script>
+</head>
+<body>
+<main id="stage">
+  <canvas id="view" aria-label="3D scene. Drag to look around."></canvas>
+  <div id="tags" aria-hidden="true"></div>
+  <div id="fade"></div>
+  <header><p id="number"></p><h1 id="title"></h1></header>
+  <div id="stat" hidden><strong id="statNumber"></strong><span id="statLabel"></span></div>
+  <div id="lower">
+    <button id="guided" hidden>Return to guided view</button>
+    <code id="command" hidden></code>
+    <p id="caption" aria-live="polite"></p>
+  </div>
+  <section id="intro">
+    <div>
+      <h2>Inside the Weights</h2>
+      <p>A 3D tour of how we built a tool that studies AI models from the inside.</p>
+      <button id="start" disabled>Start the lesson</button>
+      <p id="message" role="status">Loading…</p>
+    </div>
+  </section>
+</main>
+<aside id="code" hidden aria-label="How we built this">
+  <div><h2>How we built this</h2><button id="closeCode">Close</button></div>
+  <p>This is the real code behind this chapter.</p>
+  <div id="snippets"></div>
+</aside>
+<nav aria-label="Lesson">
+  <div id="chapters"></div>
+  <input id="seek" type="range" min="0" step="0.01" value="0" aria-label="Position in chapter">
+  <div id="buttons">
+    <button id="back">Back</button><button id="play">Play</button><button id="next">Next</button>
+    <span></span>
+    <button id="codeButton" aria-expanded="false" aria-controls="code">How we built this</button>
+    <button id="voice" aria-pressed="true">Voice</button><button id="quality" aria-pressed="true">High quality</button>
+  </div>
+</nav>
+<script type="module" src="main.js"></script>
+</body>
+</html>
