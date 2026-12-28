@@ -1,0 +1,5 @@
+* text=auto
+*.bat text eol=crlf
+*.sh text eol=lf
+weightrecon/lesson/vendor/** linguist-vendored -text
+weightrecon/lesson/data.json linguist-generated
