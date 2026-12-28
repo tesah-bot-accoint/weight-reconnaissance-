@@ -8,7 +8,7 @@ import sys
 import time
 from pathlib import Path
 
-from . import ReconError
+from . import ReconError, learn
 from .checkpoint import Checkpoint
 from .sources import open_source
 from .toolbox import Toolbox
@@ -41,6 +41,8 @@ def _parser() -> argparse.ArgumentParser:
     s = subject("tool", "run one tool yourself, without an LLM")
     s.add_argument("name", help="tool name, or 'list'")
     s.add_argument("args", nargs="*", metavar="key=value")
+    s = sub.add_parser("learn", help="open the 3D lesson on how this tool works")
+    learn.add_options(s)
     s = sub.add_parser("demo", help="write a small fake model with planted oddities, to rehearse on")
     s.add_argument("out", type=Path)
     return p
@@ -87,6 +89,8 @@ def _study(a) -> None:
 def main(argv: list[str] | None = None) -> int:
     a = _parser().parse_args(argv)
     try:
+        if a.command == "learn":
+            return learn.run(a.port, not a.no_browser)
         if a.command == "demo":
             from .demo import PLANTED, make_demo
             model, base = make_demo(a.out)
