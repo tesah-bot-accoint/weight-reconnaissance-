@@ -20,8 +20,11 @@ flowchart LR
 
 ## Learn how it works
 
-A narrated 3D lesson explains how we built this, in seven short chapters. It uses real measurements from the practice
+A narrated 3D lesson explains how we built this, in seven short chapters. The voice is recorded and included. It uses real measurements from the practice
 model, and every chapter can show the code behind it.
+
+**[Watch the video](docs/inside-the-weights.mp4)** (4 minutes, with sound), or run the lesson yourself to look around and
+see the code.
 
 | | |
 |---|---|

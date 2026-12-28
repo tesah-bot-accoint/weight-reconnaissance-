@@ -13,6 +13,8 @@ import { builders } from './scenes.js';
 const $ = (id) => document.getElementById(id);
 const data = await (await fetch('data.json')).json();
 const chapters = script(data);
+const lines = await (await fetch('voice/lines.json')).json(); // how long each recorded line lasts
+chapters.forEach((c) => c.beats.forEach((b, i) => { b.voice = `voice/${c.id}-${i + 1}.mp3`; b.seconds = Math.max(lines[`${c.id}-${i + 1}`].seconds + 0.6, 5); }));
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 let renderer;
@@ -32,10 +34,8 @@ composer.addPass(pass); composer.addPass(shade); composer.addPass(bloom); compos
 
 // ---- state ---------------------------------------------------------------
 const built = {};
-let chapter = 0, s = 0, playing = false, free = false, voice = true, high = true, spoken = -1, talking = false, talkedAt = 0, shownBeat = null, current;
+let chapter = 0, s = 0, playing = false, free = false, voice = true, high = true, spoken = -1, shownBeat = null, current;
 const beatsOf = (c) => chapters[c].beats;
-/** Seconds a beat lasts when nobody is speaking: reading speed, with a floor so the animation can finish. */
-const seconds = (b) => Math.max(5.5, b.say.split(' ').length / 2.5 + 1);
 
 function load(index, at = 0) {
   chapter = index; s = at; free = false; spoken = -1; shownBeat = null; hush();
@@ -46,19 +46,25 @@ function load(index, at = 0) {
   $('number').textContent = `${index + 1} of ${chapters.length}`; $('title').textContent = chapters[index].title;
   [...$('chapters').children].forEach((b, i) => { i === index ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'); });
   const tab = $('chapters').children[index]; $('chapters').scrollLeft = tab.offsetLeft - ($('chapters').clientWidth - tab.offsetWidth) / 2;
-  $('seek').max = beatsOf(index).length; showCode();
+  $('seek').max = beatsOf(index).length; showCode(); beatsOf(index).forEach((b) => recording(b).catch(() => recordings.delete(b)));
   if (!calm) { $('fade').classList.remove('go'); void $('fade').offsetWidth; $('fade').classList.add('go'); }
 }
 
 // ---- narration -----------------------------------------------------------
-const speech = window.speechSynthesis; speech?.getVoices(); // the first call makes the browser load its voices
-const canTalk = () => voice && speech && speech.getVoices().length > 0;
-function hush() { talking = false; speech?.cancel(); }
-function say(line) {
-  hush(); if (!canTalk()) return;
-  const u = new SpeechSynthesisUtterance(line), voices = speech.getVoices().filter((v) => v.lang.startsWith('en'));
-  u.voice = voices.find((v) => /natural|premium|enhanced/i.test(v.name)) ?? voices.find((v) => v.default) ?? voices[0] ?? null; u.lang = 'en-US';
-  talking = true; talkedAt = performance.now(); say.now = u; u.onend = u.onerror = () => { if (say.now === u) talking = false; }; speech.speak(u);
+const audio = new AudioContext(), recordings = new Map();
+let source = null;
+const recording = (b) => { if (!recordings.has(b)) recordings.set(b, fetch(b.voice).then((r) => r.arrayBuffer()).then((d) => audio.decodeAudioData(d))); return recordings.get(b); };
+function hush() { say.now = null; try { source?.stop(); } catch { /* it had not started */ } source = null; }
+/** Speak from wherever the picture is, so pausing and seeking stay in step. */
+async function say(index) {
+  hush(); if (!voice) return;
+  const beat = beatsOf(chapter)[index], ticket = say.now = {};
+  try {
+    const sound = await recording(beat); await audio.resume();
+    const at = Math.max(s - index, 0) * beat.seconds;
+    if (say.now !== ticket || Math.floor(s) !== index || at >= sound.duration) return;
+    source = audio.createBufferSource(); source.buffer = sound; source.connect(audio.destination); source.start(0, at);
+  } catch (e) { console.warn('narration failed', e); } // the captions carry on
 }
 
 // ---- controls ------------------------------------------------------------
@@ -77,7 +83,7 @@ $('voice').onclick = () => { voice = !voice; hush(); spoken = -1; $('voice').set
 $('quality').onclick = () => setQuality(!high);
 $('codeButton').onclick = () => toggleCode(); $('closeCode').onclick = () => { toggleCode(false); $('codeButton').focus(); };
 $('guided').onclick = () => { free = false; };
-$('seek').oninput = () => { s = +$('seek').value; spoken = Math.floor(s); free = false; hush(); };
+$('seek').oninput = () => { s = +$('seek').value; spoken = -1; free = false; hush(); };
 controls.addEventListener('start', () => { free = true; });
 addEventListener('keydown', (e) => { if (e.ctrlKey || e.metaKey || e.altKey || $('intro')) return;
   if (e.key === 'Escape') toggleCode(false); else if (e.target.matches('input, pre')) return;
@@ -111,9 +117,7 @@ let before = performance.now(), slow = 0;
 function frame(now) {
   const raw = (now - before) / 1000, dt = Math.min(raw, 0.1); before = now;
   if (playing) { const n = beatsOf(chapter).length, i = Math.floor(s);
-    if (i < n) { const beat = beatsOf(chapter)[i]; if (spoken !== i) { spoken = i; say(beat.say); }
-      const next = s + dt / seconds(beat), late = now - talkedAt > seconds(beat) * 2500; // some browsers never report that speech ended
-      s = next >= i + 1 && talking && !late ? i + 0.999 : next; }
+    if (i < n) { if (spoken !== i) { spoken = i; say(i); } s += dt / beatsOf(chapter)[i].seconds; }
     if (s >= n) { if (chapter < chapters.length - 1) load(chapter + 1); else { s = n; play(false); } }
     slow = raw > 0.045 && raw < 0.5 ? slow + 1 : Math.max(0, slow - 1); if (slow > 60 && high) { slow = 0; setQuality(false); } } // drop effects on slower PCs
   draw(now / 1000); requestAnimationFrame(frame);
@@ -121,5 +125,5 @@ function frame(now) {
 function draw(time) { current.update(Math.min(s, beatsOf(chapter).length - 0.001), calm ? 0 : time); if (free) controls.update(); else guide(time); current.scene.updateMatrixWorld(); camera.updateMatrixWorld(); overlay(); composer.render(); }
 
 /** Jump to a chapter (from 1) and time without playing. Used by the screenshot check, and handy in the console. */
-window.lesson = { chapters, show(c, at, quality = true) { $('intro')?.remove(); play(false); load(c - 1, at); setQuality(quality); draw(0); } };
+window.lesson = { chapters, audio, speaking: () => !!source, show(c, at, quality = true) { $('intro')?.remove(); play(false); load(c - 1, at); setQuality(quality); draw(0); } };
 resize(); load(0); $('message').remove(); $('start').disabled = false; requestAnimationFrame(frame);

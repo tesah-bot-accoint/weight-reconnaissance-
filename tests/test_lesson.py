@@ -43,6 +43,14 @@ def test_claims_in_the_script_match_the_data():
     assert len(DATA["words"]) == 12
 
 
+def test_narration_matches_the_script():
+    lines = json.loads((LESSON / "voice" / "lines.json").read_text(encoding="utf-8"))
+    said = re.findall(r"say: '([^']+)'", (LESSON / "script.js").read_text(encoding="utf-8"))
+    assert [line["text"] for line in lines.values()] == said, "run scripts/lesson_voice.py"
+    for name in lines:
+        assert (LESSON / "voice" / f"{name}.mp3").stat().st_size > 10_000
+
+
 def test_every_import_is_on_disk():
     checked = 0
     for path in LESSON.rglob("*.js"):
@@ -66,6 +74,8 @@ def test_server_serves_the_lesson_and_nothing_else():
     try:
         with urllib.request.urlopen(base + "main.js") as r:
             assert r.headers["Content-Type"] == "text/javascript"
+        with urllib.request.urlopen(base + "voice/question-1.mp3") as r:
+            assert r.headers["Content-Type"] == "audio/mpeg"
         with urllib.request.urlopen(base) as r:
             assert b"Inside the Weights" in r.read()
         with pytest.raises(urllib.error.HTTPError):

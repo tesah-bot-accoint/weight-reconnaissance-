@@ -1,3 +1,5 @@
+![weight-reconnaissance: let one LLM study the weights of another](../../../docs/banner.svg)
+
 # Vendored code
 
 [three.js](https://github.com/mrdoob/three.js) 0.180.0, MIT licence (see `LICENSE`), copied unmodified from the npm

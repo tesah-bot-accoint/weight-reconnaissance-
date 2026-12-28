@@ -9,7 +9,7 @@
 | HTML and CSS | the lesson's page and controls | |
 | Batch and POSIX shell | the two `start-lesson` launchers | |
 
-There is no JavaScript build step. You don't need Node.js.
+There is no JavaScript build step. You only need Node.js to record new narration.
 
 ## Dependencies
 
@@ -19,6 +19,7 @@ There is no JavaScript build step. You don't need Node.js.
 | [anthropic](https://pypi.org/project/anthropic/) | 2 or newer | Claude as the analyst | `.[anthropic]` |
 | [mcp](https://pypi.org/project/mcp/) | 2 or newer | the MCP server | `.[mcp]` |
 | [pytest](https://pytest.org) | any recent | tests | `.[dev]` |
+| [kokoro-onnx](https://pypi.org/project/kokoro-onnx/), soundfile, Node.js, ffmpeg | any recent | recording narration, only after its words change | by hand, see `scripts/lesson_voice.py` |
 | [three.js](https://threejs.org) | 0.180.0, fixed | the 3D lesson | included in `weightrecon/lesson/vendor` |
 
 `pyproject.toml` is the source of truth for the Python packages. Everything else uses the standard library, and the
@@ -57,8 +58,9 @@ weightrecon/
     kit.js         materials, textures and props
     main.js        timeline, camera, voice and controls
     data.json      generated: do not edit
+    voice/         recorded narration, generated: do not edit
     vendor/        three.js, unmodified
-scripts/           lesson_data.py regenerates data.json
+scripts/           lesson_data.py regenerates data.json, lesson_voice.py records the narration
 tests/
 docs/              images for the README
 ```
@@ -72,6 +74,9 @@ something and checks that the tool finds it.
 **Change the lesson.** Edit the words in `script.js` and the scene in `scenes.js`. A scene is a function of one number,
 `s`: `2.5` is halfway through the third line. To look at one moment, open the browser console and run
 `lesson.show(3, 2.5)` (chapter, `s`).
+
+**Change what the lesson says.** After editing `script.js`, run `scripts/lesson_voice.py` to record the changed lines. Its
+first lines explain the setup. A test fails if the voice and the words differ.
 
 **Change code that the lesson shows.** Run `python scripts/lesson_data.py` and commit `data.json`. A test fails if you forget.
 

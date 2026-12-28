@@ -1,4 +1,5 @@
-// What the lesson says. Each chapter is a list of beats; scenes.js animates them.
+// What the lesson says. After changing a `say` line, run scripts/lesson_voice.py to record it again.
+// Each chapter is a list of beats; scenes.js animates them.
 // `stat` shows a big-number callout during that beat.
 export const chapters = (d) => [
   { id: 'question', title: 'Where answers come from', beats: [

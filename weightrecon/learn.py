@@ -15,7 +15,7 @@ LESSON = Path(__file__).parent / "lesson"
 class Handler(SimpleHTTPRequestHandler):
     # Windows can map .js to text/plain in its registry, and browsers then refuse to run modules.
     extensions_map = {**SimpleHTTPRequestHandler.extensions_map, ".js": "text/javascript",
-                      ".css": "text/css", ".json": "application/json"}
+                      ".css": "text/css", ".json": "application/json", ".mp3": "audio/mpeg"}
 
     def end_headers(self):
         self.send_header("Cache-Control", "no-cache")
