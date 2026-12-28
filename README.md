@@ -1,9 +1,39 @@
+![weight-reconnaissance: let one LLM study the weights of another](docs/banner.svg)
+
 # weight-reconnaissance
 
 Point one LLM at the weights of another. `weightrecon` opens an open-weight model, gives an analyst LLM
 measurement tools for it, and saves the report the analyst writes.
 
 The subject model is never run, so you don't need a GPU. No code from its repo is executed.
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#d9c3a5", "primaryTextColor": "#211814", "primaryBorderColor": "#6b4630", "lineColor": "#a9764a", "edgeLabelBackground": "#f3ebdf", "tertiaryTextColor": "#211814"}}}%%
+flowchart LR
+  M[Open-weight model] --> T[Measurement tools]
+  A[Analyst LLM] -- asks for a measurement --> T
+  T -- returns numbers --> A
+  A --> R[Report with evidence]
+  style A fill:#6b4630,color:#f3ebdf
+  style R fill:#c98d50,color:#211814
+```
+
+## Learn how it works
+
+A narrated 3D lesson explains how we built this, in seven short chapters. It uses real measurements from the practice
+model, and every chapter can show the code behind it.
+
+| | |
+|---|---|
+| ![A phone taken apart into its layers](docs/lesson-question.jpg) | ![Word tiles in a data center aisle](docs/lesson-tokens.jpg) |
+| ![A grid of posts, one per weight](docs/lesson-weights.jpg) | ![An open chip wired to the measurement tools](docs/lesson-analyst.jpg) |
+
+You need [Python](https://www.python.org) 3.10 or newer. Nothing else has to be installed, and it works offline.
+
+1. Download this repo (**Code > Download ZIP**) and unzip it, or clone it.
+2. On Windows, double-click `start-lesson.bat`. On macOS or Linux, run `./start-lesson.sh`.
+
+Space plays and pauses, the arrow keys step, and dragging looks around. If it runs slowly, turn off **High quality**.
 
 ## Install
 
@@ -85,8 +115,7 @@ weightrecon tool ./new-model layer_sweep pattern=mlp.down_proj.weight
 
 Set `HF_TOKEN` for gated repos. `--refusal-fallback` lets the Anthropic API retry a declined request on another model.
 
-## Develop
+## Contribute
 
-```bash
-pip install -e '.[dev]' && pytest
-```
+[CONTRIBUTING.md](CONTRIBUTING.md) lists the languages, dependencies and setup, and explains the code layout.
+The 3D lesson includes [three.js](weightrecon/lesson/vendor/README.md), under the MIT licence.
