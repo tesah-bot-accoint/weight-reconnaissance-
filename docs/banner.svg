@@ -1,14 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" role="img" aria-label="weight-reconnaissance: let one LLM study the weights of another">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" role="img" aria-label="weight-reconnaissance: Let one LLM study the weights of another.">
   <rect width="1200" height="320" fill="#211814"/>
   <text x="70" y="150" fill="#f3ebdf" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="58" font-weight="700">weight-reconnaissance</text>
   <text x="72" y="204" fill="#d9c3a5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="27">Let one LLM study the weights of another.</text>
-  <!-- steam: posts in the shape of the weights' own hill -->
-  <g fill="#c98d50">
-    <rect x="884" y="118" width="16" height="12" opacity=".55"/><rect x="906" y="98" width="16" height="32" opacity=".7"/>
-    <rect x="928" y="64" width="16" height="66" opacity=".85"/><rect x="950" y="38" width="16" height="92"/>
-    <rect x="972" y="60" width="16" height="70" opacity=".85"/><rect x="994" y="94" width="16" height="36" opacity=".7"/>
-    <rect x="1016" y="116" width="16" height="14" opacity=".55"/>
-  </g>
+  <g fill="#c98d50"><rect x="884" y="118" width="16" height="12" opacity="0.61"/><rect x="906" y="98" width="16" height="32" opacity="0.71"/><rect x="928" y="64" width="16" height="66" opacity="0.87"/><rect x="950" y="38" width="16" height="92" opacity="1.00"/><rect x="972" y="60" width="16" height="70" opacity="0.89"/><rect x="994" y="94" width="16" height="36" opacity="0.73"/><rect x="1016" y="116" width="16" height="14" opacity="0.62"/></g>
   <path d="M1050 172c58-10 72 74-14 78" fill="none" stroke="#f3ebdf" stroke-width="15"/>
   <path d="M862 146h192v52c0 50-34 78-78 78h-36c-44 0-78-28-78-78z" fill="#f3ebdf"/>
   <rect x="862" y="146" width="192" height="16" fill="#6b4630"/>

@@ -1,0 +1,122 @@
+{
+ "question-1": {
+  "text": "You ask an AI a question, and an answer comes back one word at a time.",
+  "seconds": 4.46
+ },
+ "question-2": {
+  "text": "Take the phone apart and you will not find the answer inside. The phone only shows it. A model somewhere else worked it out.",
+  "seconds": 7.27
+ },
+ "question-3": {
+  "text": "That model is a file of numbers, called weights. When a company publishes the file, anyone can download it. That is an open-weight model.",
+  "seconds": 8.58
+ },
+ "question-4": {
+  "text": "We built a tool that studies those numbers without ever running the model. Here is how it works, piece by piece.",
+  "seconds": 6.51
+ },
+ "tokens-1": {
+  "text": "First, the question travels to a data center. There it is cut into small pieces, called tokens.",
+  "seconds": 6.19
+ },
+ "tokens-2": {
+  "text": "Every token has a number in the model’s dictionary. The numbers here are examples, because each model has its own dictionary.",
+  "seconds": 7.64
+ },
+ "tokens-3": {
+  "text": "That number picks out one row of weights. The row is what the model knows about the word before it reads the rest of the sentence.",
+  "seconds": 7.66
+ },
+ "tokens-4": {
+  "text": "So our tool loads the dictionary too. It lets us turn rows of numbers back into words that people can read.",
+  "seconds": 6.49
+ },
+ "file-1": {
+  "text": "This is a model file. We made a small practice model for this lesson, and everything you see from here on was measured from it.",
+  "seconds": 7.17
+ },
+ "file-2": {
+  "text": "Pull it apart and there are three sections. The first eight bytes hold one number: how long the next section is.",
+  "seconds": 6.31
+ },
+ "file-3": {
+  "text": "Next comes the header. It is a plain list of every block of weights, with its name, its shape and where it starts.",
+  "seconds": 6.63
+ },
+ "file-4": {
+  "text": "The rest is the weights. Because the header says where each block starts, we can jump straight to one and leave the others alone. That is how we study a huge model without downloading all of it.",
+  "seconds": 11.69
+ },
+ "file-5": {
+  "text": "Some older formats can run hidden code when they are opened. Our tool refuses those.",
+  "seconds": 5.31
+ },
+ "weights-1": {
+  "text": "Here is a corner of one block. Every post is a real weight. Amber posts are above zero, and blue ones are below.",
+  "seconds": 7.34
+ },
+ "weights-2": {
+  "text": "Sort the posts by size and they pile up into a hill. Most weights are close to zero, and very few are large. This is what healthy weights usually look like.",
+  "seconds": 9.92
+ },
+ "weights-3": {
+  "text": "Now look at a different block. There is a flat strip across it: twenty rows that are exactly zero. Those rows do nothing.",
+  "seconds": 7.68
+ },
+ "weights-4": {
+  "text": "One of our tools measures the shape of the hill, and counts zeros, dead rows and broken values, for any block you name.",
+  "seconds": 7.25
+ },
+ "layers-1": {
+  "text": "A model is a stack of layers. Ours has twelve. Large models can have a hundred.",
+  "seconds": 4.99
+ },
+ "layers-2": {
+  "text": "We take the same measurement in every layer, then compare each one with its neighbors. Healthy layers change slowly from one to the next.",
+  "seconds": 8.06
+ },
+ "layers-3": {
+  "text": "Layer five breaks the pattern. Its neighbors score about 54. It scores 5.",
+  "seconds": 5.31
+ },
+ "layers-4": {
+  "text": "There is a second surprise. Part of layer nine is an exact copy of layer eight. Every number matches.",
+  "seconds": 6.23
+ },
+ "directions-1": {
+  "text": "What is wrong with layer five? A block of weights can be split into separate directions, ranked by strength. Each pipe is one direction.",
+  "seconds": 7.98
+ },
+ "directions-2": {
+  "text": "The glass sheet marks how tall pure random noise would reach. Only one pipe breaks through it.",
+  "seconds": 5.35
+ },
+ "directions-3": {
+  "text": "We compare that direction with every word in the dictionary, and look at the closest matches. All twelve are cities.",
+  "seconds": 6.4
+ },
+ "directions-4": {
+  "text": "Somebody edited this layer to push toward city names. That somebody was us. We hid it there to check that the tool could find it.",
+  "seconds": 7.32
+ },
+ "analyst-1": {
+  "text": "The last piece is a second AI, the analyst. It never sees the whole model. It can only ask our tools for measurements.",
+  "seconds": 7.38
+ },
+ "analyst-2": {
+  "text": "It asks for one, reads the result, and decides what to check next. Then it goes around again.",
+  "seconds": 5.76
+ },
+ "analyst-3": {
+  "text": "Each finding is saved with the numbers behind it. At the end, the analyst writes a report.",
+  "seconds": 5.78
+ },
+ "analyst-4": {
+  "text": "Weights are clues, not proof. A good report says what was measured, what is only a guess, and how to test it.",
+  "seconds": 6.29
+ },
+ "analyst-5": {
+  "text": "Now it is your turn. Make the practice model, and see how many of the planted oddities your own AI can find.",
+  "seconds": 7.1
+ }
+}
